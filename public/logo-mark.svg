@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Resumate"><title>Resumate</title><rect width="64" height="64" rx="15" fill="#004957"/>
+  <path d="M20 11h17.5L47 20.5V50a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" fill="#fefdfb"/>
+  <path d="M37.5 11v6.5a3 3 0 0 0 3 3H47Z" fill="#c8e9e8"/>
+  <rect x="22" y="26" width="15" height="4.5" rx="2.25" fill="#004957"/>
+  <rect x="22" y="35" width="20" height="2.75" rx="1.375" fill="#8fa9b0"/>
+  <rect x="22" y="41" width="14" height="2.75" rx="1.375" fill="#8fa9b0"/></svg>
