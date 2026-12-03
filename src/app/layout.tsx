@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import "./globals.css";
+import { env } from "@/shared/lib/env";
+
+import "@/shared/styles/globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = env.NEXT_PUBLIC_SITE_URL;
 const description =
   "Crie, edite e baixe seu currículo profissional com simplicidade e clareza no Resumate.";
 
