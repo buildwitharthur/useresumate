@@ -1,14 +1,12 @@
+import type { User } from "next-auth";
 import type { ReactNode } from "react";
 
 import { MobileHeader } from "./mobile-header";
 import { Sidebar } from "./sidebar";
-import type { DashboardUser } from "./user-card";
-
-export type { DashboardUser };
 
 type DashboardLayoutProps = {
   children: ReactNode;
-  user: DashboardUser | null;
+  user: User | null;
   credits?: number;
 };
 

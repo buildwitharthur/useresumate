@@ -1,4 +1,4 @@
-import { faq } from "@/features/landing/data/faq";
+import { FAQ } from "@/features/landing/constants/faq";
 import { AtsReader } from "../ui/ats-reader";
 import { Faq } from "../ui/faq";
 import { FinalCta } from "../ui/final-cta";
@@ -15,7 +15,7 @@ import { StickyCta } from "../ui/sticky-cta";
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faq.map(({ question, answer }) => ({
+  mainEntity: FAQ.map(({ question, answer }) => ({
     "@type": "Question",
     name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },

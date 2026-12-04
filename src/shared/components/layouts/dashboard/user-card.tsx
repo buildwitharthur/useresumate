@@ -1,13 +1,9 @@
+import type { User } from "next-auth";
+
 import { UserAvatar } from "./user-avatar";
 
-export type DashboardUser = {
-  name: string | null;
-  email: string | null;
-  image?: string | null;
-};
-
 type UserCardProps = {
-  user: DashboardUser | null;
+  user: User | null;
 };
 
 /** Avatar + nome (se houver) + e-mail. */

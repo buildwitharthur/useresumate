@@ -1,14 +1,7 @@
 import { cacheLife } from "next/cache";
+import type { User } from "next-auth";
 
 import { auth } from "@/shared/lib/auth";
-
-export type CurrentUser = {
-  id: string;
-  name: string | null;
-  email: string | null;
-  image: string | null;
-  credits: number;
-};
 
 /**
  * Usuário da sessão atual, ou `null` se não houver login.
@@ -18,7 +11,7 @@ export type CurrentUser = {
  * requisição reaproveitam o resultado. Quem chama precisa estar dentro de um
  * `<Suspense>` ou de uma rota com `loading.tsx`.
  */
-export const getCurrentUser = async (): Promise<CurrentUser | null> => {
+export const getCurrentUser = async (): Promise<User | null> => {
   "use cache: private";
   cacheLife("minutes");
 
@@ -31,6 +24,6 @@ export const getCurrentUser = async (): Promise<CurrentUser | null> => {
     name: user.name ?? null,
     email: user.email ?? null,
     image: user.image ?? null,
-    credits: 0,
+    credits: user.credits ?? 0,
   };
 };

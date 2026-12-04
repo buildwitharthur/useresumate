@@ -46,3 +46,7 @@ type ResumeData = {
   /** Habilidades e conhecimentos, ex.: ["React", "Inglês avançado"]. */
   skills: string[];
 };
+
+/** Rascunho ou já gerado em PDF; vem do enum `resume_status` do banco. */
+type ResumeStatus =
+  typeof import("@/shared/db/schema").resumeStatus.enumValues[number];

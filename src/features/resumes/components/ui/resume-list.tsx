@@ -1,15 +1,10 @@
 import { FileText } from "lucide-react";
 
 import { getResumes } from "@/features/resumes/data-access/get-resumes";
+import { formatUpdatedAt } from "@/features/resumes/utils/format-updated-at";
 import { AddResume } from "./add-resume";
 import { ResumeCard } from "./resume-card";
 import { ResumeStatusBadge } from "./resume-status-badge";
-
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 export const ResumeList = async () => {
   const resumes = await getResumes();
@@ -29,7 +24,7 @@ export const ResumeList = async () => {
               <>
                 Editado em{" "}
                 <time dateTime={resume.updatedAt.toISOString()}>
-                  {dateFormatter.format(resume.updatedAt)}
+                  {formatUpdatedAt(resume.updatedAt)}
                 </time>
               </>
             }

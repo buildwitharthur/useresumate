@@ -2,10 +2,8 @@ import { desc, eq } from "drizzle-orm";
 import { cacheLife } from "next/cache";
 
 import { db } from "@/shared/db";
-import { type resumeStatus, resumes } from "@/shared/db/schema";
+import { resumes } from "@/shared/db/schema";
 import { getOrThrowSession } from "@/shared/guards/get-or-throw-session";
-
-export type ResumeStatus = (typeof resumeStatus.enumValues)[number];
 
 export type Resume = {
   id: string;

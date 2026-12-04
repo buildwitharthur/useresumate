@@ -1,10 +1,10 @@
+import { formatNumber } from "@/shared/utils/format-number";
+
 import { BuyCreditsDialog } from "./buy-credits-dialog";
 
 type CreditsCardProps = {
   credits: number;
 };
-
-const formatter = new Intl.NumberFormat("pt-BR");
 
 /**
  * Saldo de créditos em formato de "ficha" destacável: a linha picotada separa
@@ -22,7 +22,7 @@ export const CreditsCard = ({ credits }: CreditsCardProps) => {
         <p className="text-xs text-muted-foreground">Seu saldo</p>
         <p className="mt-0.5 flex items-baseline gap-1.5">
           <span className="font-heading text-3xl leading-none font-semibold tabular-nums">
-            {formatter.format(credits)}
+            {formatNumber(credits)}
           </span>
           <span className="text-sm text-muted-foreground">
             {credits === 1 ? "crédito" : "créditos"}

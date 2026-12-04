@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronsUpDown, UserRound } from "lucide-react";
+import type { User } from "next-auth";
 
 import {
   DropdownMenu,
@@ -13,10 +14,10 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 import { cn } from "@/shared/lib/cn";
 import { UserAvatar } from "./user-avatar";
-import { type DashboardUser, UserCard } from "./user-card";
+import { UserCard } from "./user-card";
 
 type UserMenuProps = {
-  user: DashboardUser | null;
+  user: User | null;
   /** Só o avatar, para o header do celular. */
   compact?: boolean;
 };

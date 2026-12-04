@@ -1,13 +1,14 @@
 import { Check } from "lucide-react";
 
-import { entryPrice, formatPrice } from "@/shared/constants/credit-plans";
+import { ENTRY_PRICE } from "@/shared/constants/credit-plans";
+import { formatPrice } from "@/shared/utils/format-price";
 import { CtaLink } from "../cta-link";
 import { HeroDemo } from "./hero-demo";
 
 const guarantees = [
   "Veja tudo antes de pagar",
   "Sem mensalidade",
-  `A partir de ${formatPrice(entryPrice)}`,
+  `A partir de ${formatPrice(ENTRY_PRICE)}`,
 ];
 
 export const Hero = () => (

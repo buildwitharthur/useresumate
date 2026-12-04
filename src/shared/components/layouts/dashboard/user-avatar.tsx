@@ -1,5 +1,6 @@
 "use client";
 
+import type { User } from "next-auth";
 import {
   Avatar,
   AvatarFallback,
@@ -7,10 +8,9 @@ import {
 } from "@/shared/components/ui/avatar";
 import { cn } from "@/shared/lib/cn";
 import { getInitials } from "@/shared/utils/get-initials";
-import type { DashboardUser } from "./user-card";
 
 type UserAvatarProps = {
-  user: DashboardUser | null;
+  user: User | null;
   className?: string;
 };
 

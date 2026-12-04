@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-import { CtaLink, SIGN_IN_HREF } from "./cta-link";
+import { SIGN_IN_PATH } from "@/shared/constants/routes";
+
+import { CtaLink } from "./cta-link";
 import { LandingLogo } from "./landing-logo";
 
 const links = [
@@ -30,7 +32,7 @@ export const LandingHeader = () => (
 
     <div className="flex items-center gap-5">
       <Link
-        href={SIGN_IN_HREF}
+        href={SIGN_IN_PATH}
         className="rounded-sm text-sm font-medium outline-none transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         Entrar

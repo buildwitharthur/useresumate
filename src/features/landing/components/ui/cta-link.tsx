@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { SIGN_IN_PATH } from "@/shared/constants/routes";
 import { cn } from "@/shared/lib/cn";
-
-export const SIGN_IN_HREF = "/auth/sign-in";
 
 type CtaLinkProps = {
   id?: string;
@@ -15,7 +14,7 @@ type CtaLinkProps = {
 export const CtaLink = ({ id, size = "lg", className }: CtaLinkProps) => (
   <Link
     id={id}
-    href={SIGN_IN_HREF}
+    href={SIGN_IN_PATH}
     className={cn(
       "sk-enamel group inline-flex items-center justify-center gap-2 font-medium text-primary-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
       size === "lg"

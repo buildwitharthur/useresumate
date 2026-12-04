@@ -1,12 +1,9 @@
 import { Check } from "lucide-react";
 
-import {
-  formatPrice,
-  type Plan,
-  plans,
-  pricePerCredit,
-} from "@/shared/constants/credit-plans";
+import { PLANS } from "@/shared/constants/credit-plans";
 import { cn } from "@/shared/lib/cn";
+import { formatPrice } from "@/shared/utils/format-price";
+import { getPricePerCredit } from "@/shared/utils/get-price-per-credit";
 import { CtaLink } from "./cta-link";
 
 const terms = [
@@ -36,7 +33,7 @@ export const Pricing = () => (
       </div>
 
       <ul className="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
-        {plans.map((plan) => (
+        {PLANS.map((plan) => (
           <PlanTicket key={plan.credits} plan={plan} />
         ))}
       </ul>
@@ -67,7 +64,7 @@ const PlanTicket = ({ plan }: { plan: Plan }) => {
   const perCredit =
     credits === 1
       ? "1 currículo"
-      : `${formatPrice(pricePerCredit(plan))} por currículo`;
+      : `${formatPrice(getPricePerCredit(plan))} por currículo`;
 
   return (
     <li className={cn("sk-lift", recommended && "order-first md:order-none")}>

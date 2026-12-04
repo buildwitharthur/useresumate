@@ -1,12 +1,5 @@
-export type Plan = {
-  credits: number;
-  /** Preço em centavos. */
-  price: number;
-  description: string;
-  recommended?: boolean;
-};
-
-export const plans: Plan[] = [
+/** Pacotes de créditos à venda, do menor para o maior. */
+export const PLANS: Plan[] = [
   {
     credits: 1,
     price: 990,
@@ -25,16 +18,5 @@ export const plans: Plan[] = [
   },
 ];
 
-const brl = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-});
-
-export const formatPrice = (cents: number) => brl.format(cents / 100);
-
-/** Preço por currículo, arredondado para baixo no centavo. */
-export const pricePerCredit = ({ price, credits }: Plan) =>
-  Math.floor(price / credits);
-
-/** Menor valor que alguém paga para baixar o primeiro currículo. */
-export const entryPrice = Math.min(...plans.map(({ price }) => price));
+/** Menor valor, em centavos, que alguém paga para baixar o primeiro currículo. */
+export const ENTRY_PRICE = Math.min(...PLANS.map(({ price }) => price));

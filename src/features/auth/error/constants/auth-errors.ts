@@ -7,7 +7,7 @@ type AuthErrorMessage = {
  * Mensagens para os códigos que o Auth.js envia em `?error=` para a página de
  * erro (`pages.error`). Qualquer outro código cai em `Default`.
  */
-export const authErrors = {
+export const AUTH_ERRORS = {
   Verification: {
     title: "Link expirado ou já usado",
     description:
@@ -28,10 +28,3 @@ export const authErrors = {
     description: "Algo deu errado durante o login. Tente de novo.",
   },
 } satisfies Record<string, AuthErrorMessage>;
-
-export const getAuthError = (code: string | string[] | undefined) => {
-  const key = Array.isArray(code) ? code[0] : code;
-  return key && key in authErrors
-    ? authErrors[key as keyof typeof authErrors]
-    : authErrors.Default;
-};

@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 
-import { faq } from "@/features/landing/data/faq";
+import { FAQ } from "@/features/landing/constants/faq";
 
 export const Faq = () => (
   <section
@@ -16,7 +16,7 @@ export const Faq = () => (
     </h2>
 
     <div className="divide-y border-y">
-      {faq.map(({ question, answer }) => (
+      {FAQ.map(({ question, answer }) => (
         <details key={question} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
             {question}

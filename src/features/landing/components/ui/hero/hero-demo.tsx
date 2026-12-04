@@ -3,24 +3,24 @@
 import { FileDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { demoResume } from "@/features/landing/data/demo-resume";
+import { DEMO_RESUME } from "@/features/landing/constants/demo-resume";
 import { cn } from "@/shared/lib/cn";
 import { DemoSheet } from "./demo-sheet";
 
 /** 210mm em pixels CSS (96dpi). */
 const SHEET_WIDTH_PX = (210 * 96) / 25.4;
 
-const [firstExperience] = demoResume.experiences;
-const [firstEducation] = demoResume.education;
+const [firstExperience] = DEMO_RESUME.experiences;
+const [firstEducation] = DEMO_RESUME.education;
 
 /** Campos digitados em sequência. `speed` é o intervalo entre letras, em ms. */
 const steps = [
-  { label: "Nome completo", text: demoResume.info.fullName, speed: 70 },
-  { label: "Título profissional", text: demoResume.info.headline, speed: 40 },
-  { label: "Resumo", text: demoResume.summary, speed: 11 },
+  { label: "Nome completo", text: DEMO_RESUME.info.fullName, speed: 70 },
+  { label: "Título profissional", text: DEMO_RESUME.info.headline, speed: 40 },
+  { label: "Resumo", text: DEMO_RESUME.summary, speed: 11 },
   { label: "Cargo", text: firstExperience.role, speed: 28 },
   { label: "Curso", text: firstEducation.course, speed: 32 },
-  { label: "Habilidades", text: demoResume.skills.join(", "), speed: 20 },
+  { label: "Habilidades", text: DEMO_RESUME.skills.join(", "), speed: 20 },
 ];
 
 const PAUSE_BETWEEN_STEPS = 550;
@@ -95,26 +95,26 @@ export const HeroDemo = () => {
   };
 
   const data: ResumeData = {
-    id: demoResume.id,
-    title: demoResume.title,
+    id: DEMO_RESUME.id,
+    title: DEMO_RESUME.title,
     info: {
-      ...demoResume.info,
+      ...DEMO_RESUME.info,
       fullName: typed(0),
       headline: typed(1),
-      address: step > 1 ? demoResume.info.address : "",
-      phone: step > 1 ? demoResume.info.phone : "",
-      email: step > 1 ? demoResume.info.email : "",
+      address: step > 1 ? DEMO_RESUME.info.address : "",
+      phone: step > 1 ? DEMO_RESUME.info.phone : "",
+      email: step > 1 ? DEMO_RESUME.info.email : "",
     },
     summary: typed(2),
     experiences:
       step > 3
-        ? demoResume.experiences
+        ? DEMO_RESUME.experiences
         : step === 3
           ? [{ ...firstExperience, role: typed(3), activities: "" }]
           : [],
     education:
       step > 4
-        ? demoResume.education
+        ? DEMO_RESUME.education
         : step === 4
           ? [{ ...firstEducation, course: typed(4), status: "" }]
           : [],

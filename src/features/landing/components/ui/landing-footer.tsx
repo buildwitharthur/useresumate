@@ -1,13 +1,6 @@
-import { cacheLife } from "next/cache";
+import { getCurrentYear } from "@/features/landing/utils/get-current-year";
 
 import { LandingLogo } from "./landing-logo";
-
-/** Ano do copyright, recalculado uma vez por dia. */
-const getCurrentYear = async () => {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-};
 
 export const LandingFooter = async () => (
   <footer className="border-t">

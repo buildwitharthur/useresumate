@@ -1,11 +1,11 @@
+import type { User } from "next-auth";
 import { BuyCreditsDialog } from "./buy-credits-dialog";
 import { Logo } from "./logo";
 import { Nav } from "./nav";
-import type { DashboardUser } from "./user-card";
 import { UserMenu } from "./user-menu";
 
 type MobileHeaderProps = {
-  user: DashboardUser | null;
+  user: User | null;
   credits: number;
 };
 

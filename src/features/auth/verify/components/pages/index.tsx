@@ -1,8 +1,8 @@
 import { ArrowLeft, MailCheck } from "lucide-react";
 import Link from "next/link";
-
 import { AuthHeader } from "@/shared/components/layouts/auth/auth-header";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { SIGN_IN_PATH } from "@/shared/constants/routes";
 import { cn } from "@/shared/lib/cn";
 
 /**
@@ -30,7 +30,7 @@ const VerifyPage = () => {
         </div>
 
         <Link
-          href="/auth/sign-in"
+          href={SIGN_IN_PATH}
           className={cn(buttonVariants(), "mt-6 h-10 w-full gap-2 font-medium")}
         >
           <ArrowLeft aria-hidden className="size-4" />

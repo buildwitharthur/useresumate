@@ -10,13 +10,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/components/ui/dialog";
-import {
-  formatPrice,
-  type Plan,
-  plans,
-  pricePerCredit,
-} from "@/shared/constants/credit-plans";
+import { PLANS } from "@/shared/constants/credit-plans";
 import { cn } from "@/shared/lib/cn";
+import { formatPrice } from "@/shared/utils/format-price";
+import { getPricePerCredit } from "@/shared/utils/get-price-per-credit";
 
 type BuyCreditsDialogProps = {
   /** Elemento que abre o dialog (botão ou link). */
@@ -43,7 +40,7 @@ export const BuyCreditsDialog = ({ trigger }: BuyCreditsDialogProps) => {
         </DialogHeader>
 
         <div className="grid gap-2">
-          {plans.map((plan) => (
+          {PLANS.map((plan) => (
             <PlanButton
               key={plan.credits}
               plan={plan}
@@ -67,7 +64,7 @@ const PlanButton = ({ plan, onClick }: PlanButtonProps) => {
   const detail =
     credits === 1
       ? "1 currículo"
-      : `${formatPrice(pricePerCredit(plan))} por currículo`;
+      : `${formatPrice(getPricePerCredit(plan))} por currículo`;
 
   return (
     <button

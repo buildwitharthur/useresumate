@@ -3,6 +3,7 @@ import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 
+import { SIGN_IN_PATH } from "../constants/routes";
 import { db } from "../db/index";
 import { accounts, sessions, users, verificationTokens } from "../db/schema";
 import { env } from "./env";
@@ -19,7 +20,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   }),
 
   pages: {
-    signIn: "/auth/sign-in",
+    signIn: SIGN_IN_PATH,
     verifyRequest: "/auth/verify",
     error: "/auth/error",
   },

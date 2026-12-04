@@ -3,7 +3,7 @@ export type FaqItem = {
   answer: string;
 };
 
-export const faq: FaqItem[] = [
+export const FAQ: FaqItem[] = [
   {
     question: "É grátis?",
     answer:
