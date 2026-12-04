@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PropsWithChildren } from "react";
+import type { PropsWithChildren } from "react";
 
 export default ({ children }: PropsWithChildren) => {
   const isAuthenticated = true;
