@@ -1,5 +1,6 @@
 "use client";
 
+import { useWatch } from "react-hook-form";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import { ResumeSheet } from "../resume-sheet";
 import { ResumePreviewHeader } from "./resume-preview-header";
@@ -7,9 +8,11 @@ import { ResumePreviewToolbar } from "./resume-preview-toolbar";
 
 /** Área da prévia: header de ações, folha A4 com zoom/pan e toolbar flutuante. */
 export const ResumePreview = () => {
+  const title = useWatch<ResumeData, "title">({ name: "title" });
+
   return (
     <section aria-label="Prévia do currículo" className="flex h-full flex-col">
-      <ResumePreviewHeader />
+      <ResumePreviewHeader title={title} />
 
       <div className="relative min-h-0 flex-1 bg-muted">
         <TransformWrapper

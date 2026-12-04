@@ -95,6 +95,8 @@ export const HeroDemo = () => {
   };
 
   const data: ResumeData = {
+    id: demoResume.id,
+    title: demoResume.title,
     info: {
       ...demoResume.info,
       fullName: typed(0),

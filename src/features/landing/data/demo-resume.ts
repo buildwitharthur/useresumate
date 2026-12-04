@@ -1,5 +1,7 @@
 /** Currículo fictício usado na demonstração do hero e na seção do ATS. */
 export const demoResume: ResumeData = {
+  id: "demo",
+  title: "Currículo de Marketing",
   info: {
     fullName: "Mariana Costa",
     headline: "Analista de Marketing Digital",

@@ -48,6 +48,8 @@ export const getResume = async (
     id: resume.id,
     title: resume.title,
     data: {
+      id: resume.id,
+      title: resume.title,
       info: {
         fullName: resume.fullName,
         headline: resume.headline,

@@ -27,6 +27,9 @@ type ResumeCourse = {
 };
 
 type ResumeData = {
+  id: string;
+  /** Nome do currículo no app (não aparece na folha). */
+  title: string;
   info: {
     fullName: string;
     email: string;

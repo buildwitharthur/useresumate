@@ -1,3 +1,5 @@
+"use client";
+
 import { House } from "lucide-react";
 import Link from "next/link";
 
@@ -7,7 +9,11 @@ import { DeleteResumeButton } from "./delete-resume-button";
 import { DownloadResumeButton } from "./download-resume-button";
 import { DuplicateResumeButton } from "./duplicate-resume-button";
 
-export const ResumePreviewHeader = () => {
+type ResumePreviewHeaderProps = {
+  title: string;
+};
+
+export const ResumePreviewHeader = ({ title }: ResumePreviewHeaderProps) => {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b bg-background px-4">
       <nav aria-label="Caminho" className="min-w-0">
@@ -25,7 +31,7 @@ export const ResumePreviewHeader = () => {
             /
           </li>
           <li aria-current="page" className="truncate font-medium">
-            Meu currículo
+            {title}
           </li>
         </ol>
       </nav>
