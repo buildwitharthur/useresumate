@@ -1,8 +1,12 @@
-import { DashboardLayout } from "@/shared/components/layouts/dashboard";
-
+import { redirect } from "next/navigation";
 import { PropsWithChildren } from "react";
 
 export default ({ children }: PropsWithChildren) => {
-  const user = null;
-  return <DashboardLayout user={user}>{children}</DashboardLayout>;
+  const isAuthenticated = true;
+
+  if (!isAuthenticated) {
+    redirect("/sign-in");
+  }
+
+  return children;
 };
