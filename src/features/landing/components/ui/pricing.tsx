@@ -5,7 +5,7 @@ import {
   type Plan,
   plans,
   pricePerCredit,
-} from "@/features/landing/data/plans";
+} from "@/shared/constants/credit-plans";
 import { cn } from "@/shared/lib/cn";
 import { CtaLink } from "./cta-link";
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BuyCreditsDialog } from "./buy-credits-dialog";
 
 type CreditsCardProps = {
   credits: number;
@@ -37,13 +37,17 @@ export const CreditsCard = ({ credits }: CreditsCardProps) => {
         <span className="absolute top-1/2 -right-px size-3.5 translate-x-1/2 -translate-y-1/2 rotate-45 rounded-full border border-t-transparent border-r-transparent bg-sidebar" />
       </div>
 
-      <Link
-        href="/dashboard/settings"
-        className="flex h-10 items-center justify-between rounded-b-lg px-4 text-sm font-medium text-primary outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        {empty ? "Adicionar créditos" : "Recarregar"}
-        <span aria-hidden>→</span>
-      </Link>
+      <BuyCreditsDialog
+        trigger={
+          <button
+            type="button"
+            className="flex h-10 w-full items-center justify-between rounded-b-lg px-4 text-sm font-medium text-primary outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {empty ? "Adicionar créditos" : "Recarregar"}
+            <span aria-hidden>→</span>
+          </button>
+        }
+      />
     </section>
   );
 };

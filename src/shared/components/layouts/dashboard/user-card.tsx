@@ -1,35 +1,27 @@
+import { UserAvatar } from "./user-avatar";
+
 export type DashboardUser = {
   name: string | null;
   email: string | null;
+  image?: string | null;
 };
 
 type UserCardProps = {
   user: DashboardUser | null;
 };
 
-const getInitials = (value: string) =>
-  value
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-
+/** Avatar + nome (se houver) + e-mail. */
 export const UserCard = ({ user }: UserCardProps) => {
-  const name = user?.name || user?.email || "Visitante";
+  const title = user?.name || user?.email || "Visitante";
+  const subtitle = user?.name ? user.email : null;
 
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span
-        aria-hidden
-        className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-medium text-primary-foreground"
-      >
-        {getInitials(name)}
-      </span>
+      <UserAvatar user={user} />
       <div className="min-w-0 text-sm leading-tight">
-        <p className="truncate font-medium">{name}</p>
-        {user?.name && user.email && (
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+        <p className="truncate font-medium">{title}</p>
+        {subtitle && (
+          <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
         )}
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Settings } from "lucide-react";
+import { FileText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,7 +8,6 @@ import { cn } from "@/shared/lib/cn";
 
 const items = [
   { href: "/dashboard/resumes", label: "Meus currículos", icon: FileText },
-  { href: "/dashboard/settings", label: "Configurações", icon: Settings },
 ] as const;
 
 type NavProps = {

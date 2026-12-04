@@ -227,6 +227,51 @@
     inset 0 -1px 0 rgb(255 255 255 / 0.55);
 }
 
+/*
+ * Skeleton: trilho levemente cavado com um brilho que atravessa da esquerda
+ * para a direita. Sem animação quando o sistema pede menos movimento.
+ */
+@keyframes sk-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@utility sk-skeleton {
+  background-color: color-mix(in oklch, var(--muted), var(--foreground) 4%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklch, var(--foreground) 9%, transparent),
+    inset 0 -1px 0 rgb(255 255 255 / 0.55);
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+
+  @variant dark {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.06) 50%,
+      transparent 100%
+    );
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 0.35),
+      inset 0 -1px 0 rgb(255 255 255 / 0.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Grão de papel, para sentir e não para notar. */
 @utility sk-grain {
   background-image:

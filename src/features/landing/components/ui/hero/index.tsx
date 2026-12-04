@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-import { entryPrice, formatPrice } from "@/features/landing/data/plans";
+import { entryPrice, formatPrice } from "@/shared/constants/credit-plans";
 import { CtaLink } from "../cta-link";
 import { HeroDemo } from "./hero-demo";
 

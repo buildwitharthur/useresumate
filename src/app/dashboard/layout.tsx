@@ -1,12 +1,10 @@
-import { redirect } from "next/navigation";
 import type { PropsWithChildren } from "react";
 
-export default ({ children }: PropsWithChildren) => {
-  const isAuthenticated = true;
+import { getOrRedirectSession } from "@/shared/guards/get-or-redirect-session";
 
-  if (!isAuthenticated) {
-    redirect("/sign-in");
-  }
-
+// Protege todo o /dashboard. A leitura da sessão fica dentro do Suspense
+// criado pelo app/loading.tsx.
+export default async ({ children }: PropsWithChildren) => {
+  await getOrRedirectSession();
   return children;
 };

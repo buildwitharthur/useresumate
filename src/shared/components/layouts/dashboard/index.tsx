@@ -22,7 +22,7 @@ export const DashboardLayout = ({
       <Sidebar user={user} credits={credits} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <MobileHeader credits={credits} />
+        <MobileHeader user={user} credits={credits} />
         <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 md:px-10 md:py-10">
           {children}
         </div>

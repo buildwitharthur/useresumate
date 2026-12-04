@@ -1,7 +1,8 @@
 import { CreditsCard } from "./credits-card";
 import { Logo } from "./logo";
 import { Nav } from "./nav";
-import { type DashboardUser, UserCard } from "./user-card";
+import type { DashboardUser } from "./user-card";
+import { UserMenu } from "./user-menu";
 
 type SidebarProps = {
   user: DashboardUser | null;
@@ -19,8 +20,8 @@ export const Sidebar = ({ user, credits }: SidebarProps) => {
 
       <div className="mt-auto flex flex-col gap-4 p-4">
         <CreditsCard credits={credits} />
-        <div className="border-t pt-4">
-          <UserCard user={user} />
+        <div className="border-t pt-3">
+          <UserMenu user={user} />
         </div>
       </div>
     </aside>
