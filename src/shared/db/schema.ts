@@ -180,3 +180,20 @@ export const resumeCoursesRelations = relations(resumeCourses, ({ one }) => ({
     references: [resumes.id],
   }),
 }));
+
+/** Compras de créditos confirmadas pelo Stripe. O id da sessão impede crédito em dobro. */
+export const creditPurchases = pgTable(
+  "credit_purchases",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stripeSessionId: text("stripe_session_id").notNull().unique(),
+    credits: integer("credits").notNull(),
+    /** Valor pago em centavos. */
+    amount: integer("amount").notNull(),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => [index("credit_purchases_user_id_idx").on(table.userId)],
+);

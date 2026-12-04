@@ -33,6 +33,9 @@ export const env = createEnv({
     STRIPE_SECRET_KEY: z
       .string({ error: "STRIPE_SECRET_KEY é obrigatória" })
       .startsWith("sk_", "STRIPE_SECRET_KEY deve começar com sk_"),
+    STRIPE_WEBHOOK_SECRET: z
+      .string({ error: "STRIPE_WEBHOOK_SECRET é obrigatório" })
+      .startsWith("whsec_", "STRIPE_WEBHOOK_SECRET deve começar com whsec_"),
   },
   client: {
     NEXT_PUBLIC_SITE_URL: z
@@ -49,6 +52,7 @@ export const env = createEnv({
     AUTH_EMAIL_FROM: process.env.AUTH_EMAIL_FROM,
     AUTH_TRUST_HOST: process.env.AUTH_TRUST_HOST,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
   emptyStringAsUndefined: true,
