@@ -3,14 +3,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
-
+import { signInWithMagicLink } from "@/features/auth/sign-in/actions/sign-in-with-magic-link";
 import {
   type SignInValues,
   signInSchema,
 } from "@/features/auth/sign-in/schemas/sign-in-schema";
 import { InputField } from "@/shared/components/fields/input-field";
 import { Button } from "@/shared/components/ui/button";
-import { GoogleIcon } from "./google-icon";
+import { GoogleSignInButton } from "./google-sign-in-button";
 
 export const SignInForm = () => {
   const methods = useForm<SignInValues>({
@@ -19,26 +19,16 @@ export const SignInForm = () => {
   });
   const { isSubmitting } = methods.formState;
 
-  const handleGoogleSignIn = () => {
-    // TODO: signIn("google", { redirectTo: "/dashboard/resumes" }) via server action.
-  };
-
-  const handleMagicLink = async (_values: SignInValues) => {
-    // TODO: signIn("resend", { email, redirectTo: "/dashboard/resumes" }) via
-    // server action e redirecionar para /auth/verify.
+  const handleMagicLink = async (values: SignInValues) => {
+    const result = await signInWithMagicLink(values);
+    if (result?.error) {
+      methods.setError("email", { message: result.error });
+    }
   };
 
   return (
     <div className="grid gap-6">
-      <Button
-        type="button"
-        variant="outline"
-        onClick={handleGoogleSignIn}
-        className="h-10 w-full gap-2 font-medium"
-      >
-        <GoogleIcon className="size-4" />
-        Entrar com Google
-      </Button>
+      <GoogleSignInButton disabled={isSubmitting} />
 
       <div className="flex items-center gap-3 text-xs tracking-wide text-muted-foreground uppercase">
         <span aria-hidden className="h-px flex-1 bg-border" />
