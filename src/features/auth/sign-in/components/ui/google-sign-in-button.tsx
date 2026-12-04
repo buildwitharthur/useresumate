@@ -1,8 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
-
-import { signInWithGoogle } from "@/features/auth/sign-in/actions/sign-in-with-google";
+import { useGoogleSignIn } from "@/features/auth/sign-in/hooks/use-google-sign-in";
 import { Button } from "@/shared/components/ui/button";
 import { GoogleIcon } from "./google-icon";
 
@@ -12,17 +10,13 @@ type GoogleSignInButtonProps = {
 };
 
 export const GoogleSignInButton = ({ disabled }: GoogleSignInButtonProps) => {
-  const [isPending, startTransition] = useTransition();
-
-  const handleClick = () => {
-    startTransition(() => signInWithGoogle());
-  };
+  const { isPending, signIn } = useGoogleSignIn();
 
   return (
     <Button
       type="button"
       variant="outline"
-      onClick={handleClick}
+      onClick={signIn}
       disabled={isPending || disabled}
       className="h-10 w-full gap-2 font-medium"
     >

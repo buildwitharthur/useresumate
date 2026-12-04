@@ -1,30 +1,16 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
-import { FormProvider, useForm } from "react-hook-form";
-import { signInWithMagicLink } from "@/features/auth/sign-in/actions/sign-in-with-magic-link";
-import {
-  type SignInValues,
-  signInSchema,
-} from "@/features/auth/sign-in/schemas/sign-in-schema";
+import { FormProvider } from "react-hook-form";
+
+import { useSignInForm } from "@/features/auth/sign-in/hooks/use-sign-in-form";
+import type { SignInValues } from "@/features/auth/sign-in/schemas/sign-in-schema";
 import { InputField } from "@/shared/components/fields/input-field";
 import { Button } from "@/shared/components/ui/button";
 import { GoogleSignInButton } from "./google-sign-in-button";
 
 export const SignInForm = () => {
-  const methods = useForm<SignInValues>({
-    defaultValues: { email: "" },
-    resolver: zodResolver(signInSchema),
-  });
-  const { isSubmitting } = methods.formState;
-
-  const handleMagicLink = async (values: SignInValues) => {
-    const result = await signInWithMagicLink(values);
-    if (result?.error) {
-      methods.setError("email", { message: result.error });
-    }
-  };
+  const { methods, isSubmitting, onSubmit } = useSignInForm();
 
   return (
     <div className="grid gap-6">
@@ -37,11 +23,7 @@ export const SignInForm = () => {
       </div>
 
       <FormProvider {...methods}>
-        <form
-          noValidate
-          onSubmit={methods.handleSubmit(handleMagicLink)}
-          className="grid gap-4"
-        >
+        <form noValidate onSubmit={onSubmit} className="grid gap-4">
           <InputField<SignInValues>
             name="email"
             label="E-mail"
