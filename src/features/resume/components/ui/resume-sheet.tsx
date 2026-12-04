@@ -11,7 +11,7 @@ export const ResumeSheet = () => {
   return (
     <article
       aria-label="Currículo"
-      className="mx-auto aspect-210/297 w-full max-w-148.75 rounded-sm bg-card p-10 shadow-sm ring-1 ring-border"
+      className="aspect-210/297 w-148.75 bg-card p-10 shadow-sm ring-1 ring-border"
     >
       <header className="border-b pb-4">
         <h1 className="font-heading text-2xl font-semibold leading-tight">

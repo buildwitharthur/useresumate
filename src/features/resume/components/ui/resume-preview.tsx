@@ -1,20 +1,35 @@
+"use client";
+
+import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+
 import { ResumePreviewHeader } from "./resume-preview-header";
 import { ResumePreviewToolbar } from "./resume-preview-toolbar";
 import { ResumeSheet } from "./resume-sheet";
 
-/** Área da prévia: header de ações, folha A4 e toolbar flutuante. */
+/** Área da prévia: header de ações, folha A4 com zoom/pan e toolbar flutuante. */
 export const ResumePreview = () => {
   return (
     <section aria-label="Prévia do currículo" className="flex h-full flex-col">
       <ResumePreviewHeader />
 
-      <div className="relative min-h-0 flex-1">
-        {/* pb-24 deixa espaço para a toolbar flutuante não cobrir a folha */}
-        <div className="h-full overflow-y-auto bg-muted px-8 pt-8 pb-24">
-          <ResumeSheet />
-        </div>
+      <div className="relative min-h-0 flex-1 bg-muted">
+        <TransformWrapper
+          centerOnInit
+          centerZoomedOut
+          initialScale={0.5}
+          minScale={0.4}
+          limitToBounds={false}
+        >
+          <TransformComponent
+            wrapperStyle={{ width: "100%", height: "100%" }}
+            wrapperClass="cursor-grab active:cursor-grabbing"
+            contentClass="select-none px-12 pt-12 pb-24"
+          >
+            <ResumeSheet />
+          </TransformComponent>
 
-        <ResumePreviewToolbar />
+          <ResumePreviewToolbar />
+        </TransformWrapper>
       </div>
     </section>
   );

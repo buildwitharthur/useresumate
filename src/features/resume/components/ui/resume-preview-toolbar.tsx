@@ -1,34 +1,39 @@
 "use client";
 
 import { Download, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { useControls } from "react-zoom-pan-pinch";
 
 import { Button } from "@/shared/components/ui/button";
 
-// TODO: substituir os console.log pelas ações reais.
-const actions = [
-  {
-    label: "Aumentar zoom",
-    icon: ZoomIn,
-    onClick: () => console.log("zoom-in"),
-  },
-  {
-    label: "Diminuir zoom",
-    icon: ZoomOut,
-    onClick: () => console.log("zoom-out"),
-  },
-  {
-    label: "Redefinir zoom",
-    icon: RotateCcw,
-    onClick: () => console.log("zoom-reset"),
-  },
-  {
-    label: "Baixar currículo",
-    icon: Download,
-    onClick: () => console.log("download"),
-  },
-] as const;
+const ZOOM_STEP = 0.2;
 
 export const ResumePreviewToolbar = () => {
+  const { zoomIn, zoomOut, resetTransform } = useControls();
+
+  const actions = [
+    {
+      label: "Aumentar zoom",
+      icon: ZoomIn,
+      onClick: () => zoomIn(ZOOM_STEP),
+    },
+    {
+      label: "Diminuir zoom",
+      icon: ZoomOut,
+      onClick: () => zoomOut(ZOOM_STEP),
+    },
+    {
+      label: "Redefinir zoom",
+      icon: RotateCcw,
+      onClick: () => resetTransform(),
+    },
+    {
+      label: "Baixar currículo",
+      icon: Download,
+      // TODO: gerar e baixar o currículo.
+      onClick: () => console.log("download"),
+    },
+  ];
+
   return (
     <div
       role="toolbar"
