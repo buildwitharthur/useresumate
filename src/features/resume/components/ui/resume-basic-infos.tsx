@@ -2,10 +2,8 @@
 
 import { UserRound } from "lucide-react";
 import type { ComponentProps } from "react";
-import { useFormContext } from "react-hook-form";
 
-import { Input } from "@/shared/components/ui/input";
-import { Label } from "@/shared/components/ui/label";
+import { InputField } from "@/shared/components/fields/input-field";
 import { cn } from "@/shared/lib/cn";
 
 import { SectionTitle } from "./section-title";
@@ -54,8 +52,6 @@ const fields: Field[] = [
 ];
 
 export const ResumeBasicInfos = () => {
-  const { register } = useFormContext<ResumeData>();
-
   return (
     <section aria-labelledby="basic-infos-title" className="@container">
       <SectionTitle
@@ -65,18 +61,13 @@ export const ResumeBasicInfos = () => {
       />
 
       <div className="mt-4 grid gap-4 @md:grid-cols-2">
-        {fields.map(({ name, label, wide, ...inputProps }) => (
-          <div
+        {fields.map(({ name, wide, ...inputProps }) => (
+          <InputField<ResumeData>
             key={name}
-            className={cn("grid gap-2", wide && "@md:col-span-2")}
-          >
-            <Label htmlFor={`info-${name}`}>{label}</Label>
-            <Input
-              id={`info-${name}`}
-              {...inputProps}
-              {...register(`info.${name}`)}
-            />
-          </div>
+            name={`info.${name}`}
+            className={cn(wide && "@md:col-span-2")}
+            {...inputProps}
+          />
         ))}
       </div>
     </section>
