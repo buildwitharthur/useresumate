@@ -10,10 +10,14 @@ import { DownloadResumeButton } from "./download-resume-button";
 import { DuplicateResumeButton } from "./duplicate-resume-button";
 
 type ResumePreviewHeaderProps = {
+  resumeId: string;
   title: string;
 };
 
-export const ResumePreviewHeader = ({ title }: ResumePreviewHeaderProps) => {
+export const ResumePreviewHeader = ({
+  resumeId,
+  title,
+}: ResumePreviewHeaderProps) => {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b bg-background px-4">
       <nav aria-label="Caminho" className="min-w-0">
@@ -37,7 +41,7 @@ export const ResumePreviewHeader = ({ title }: ResumePreviewHeaderProps) => {
       </nav>
 
       <div className="flex shrink-0 items-center gap-1">
-        <DeleteResumeButton />
+        <DeleteResumeButton resumeId={resumeId} />
         <DuplicateResumeButton />
         <DownloadResumeButton />
       </div>

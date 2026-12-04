@@ -8,11 +8,13 @@ import { ResumePreviewToolbar } from "./resume-preview-toolbar";
 
 /** Área da prévia: header de ações, folha A4 com zoom/pan e toolbar flutuante. */
 export const ResumePreview = () => {
-  const title = useWatch<ResumeData, "title">({ name: "title" });
+  const [resumeId, title] = useWatch<ResumeData, ["id", "title"]>({
+    name: ["id", "title"],
+  });
 
   return (
     <section aria-label="Prévia do currículo" className="flex h-full flex-col">
-      <ResumePreviewHeader title={title} />
+      <ResumePreviewHeader resumeId={resumeId} title={title} />
 
       <div className="relative min-h-0 flex-1 bg-muted">
         <TransformWrapper
