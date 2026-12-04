@@ -22,6 +22,8 @@ type InputFieldProps<T extends FieldValues> = Omit<
   className?: string;
   /** Classe aplicada direto no input. */
   inputClassName?: string;
+  /** Máscara aplicada a cada digitação. Ex.: `formatPhone`. */
+  format?: (value: string) => string;
 };
 
 export const InputField = <T extends FieldValues>({
@@ -30,6 +32,7 @@ export const InputField = <T extends FieldValues>({
   id,
   className,
   inputClassName,
+  format,
   ...props
 }: InputFieldProps<T>) => {
   const { control } = useFormContext<T>();
@@ -49,6 +52,10 @@ export const InputField = <T extends FieldValues>({
             {...field}
             id={inputId}
             value={field.value ?? ""}
+            onChange={(event) => {
+              const { value } = event.target;
+              field.onChange(format ? format(value) : value);
+            }}
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
             className={inputClassName}

@@ -1,0 +1,13 @@
+# Normaliza tudo para LF, independente do sistema (sobrescreve o core.autocrlf)
+* text=auto eol=lf
+
+# Binários: nunca converter
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

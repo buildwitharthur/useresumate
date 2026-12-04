@@ -1,10 +1,9 @@
 "use client";
 
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-
+import { ResumeSheet } from "../resume-sheet";
 import { ResumePreviewHeader } from "./resume-preview-header";
 import { ResumePreviewToolbar } from "./resume-preview-toolbar";
-import { ResumeSheet } from "./resume-sheet";
 
 /** Área da prévia: header de ações, folha A4 com zoom/pan e toolbar flutuante. */
 export const ResumePreview = () => {
@@ -16,8 +15,9 @@ export const ResumePreview = () => {
         <TransformWrapper
           centerOnInit
           centerZoomedOut
-          initialScale={0.5}
+          initialScale={0.7}
           minScale={0.4}
+          smooth
           limitToBounds={false}
         >
           <TransformComponent

@@ -11,23 +11,22 @@ import { SectionTitle } from "./section-title";
 type Field = {
   name: keyof ResumeData["info"];
   label: string;
-  /** Ocupa as duas colunas quando o editor está largo. */
+  /** Ocupa as duas colunas. */
   wide?: boolean;
 } & Pick<ComponentProps<"input">, "type" | "placeholder" | "autoComplete">;
 
+// Organizados em pares: cada linha agrupa campos relacionados.
 const fields: Field[] = [
   {
     name: "fullName",
     label: "Nome completo",
     placeholder: "Ex.: Maria Oliveira",
     autoComplete: "name",
-    wide: true,
   },
   {
     name: "headline",
     label: "Título profissional",
-    placeholder: "Ex.: Desenvolvedor Front-end",
-    wide: true,
+    placeholder: "Ex.: Dev Front-end",
   },
   {
     name: "email",
@@ -44,28 +43,41 @@ const fields: Field[] = [
     autoComplete: "tel",
   },
   {
+    name: "linkedin",
+    label: "LinkedIn",
+    placeholder: "linkedin.com/in/maria",
+    autoComplete: "url",
+  },
+  {
+    name: "portfolio",
+    label: "Portfólio",
+    placeholder: "Ex.: maria.dev",
+    autoComplete: "url",
+  },
+  {
     name: "address",
     label: "Endereço",
     placeholder: "Ex.: São Paulo, SP",
+    autoComplete: "address-level2",
     wide: true,
   },
 ];
 
 export const ResumeBasicInfos = () => {
   return (
-    <section aria-labelledby="basic-infos-title" className="@container">
+    <section aria-labelledby="basic-infos-title">
       <SectionTitle
         id="basic-infos-title"
         title="Informações básicas"
         icon={UserRound}
       />
 
-      <div className="mt-4 grid gap-4 @md:grid-cols-2">
+      <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
         {fields.map(({ name, wide, ...inputProps }) => (
           <InputField<ResumeData>
             key={name}
             name={`info.${name}`}
-            className={cn(wide && "@md:col-span-2")}
+            className={cn("min-w-0", wide && "col-span-2")}
             {...inputProps}
           />
         ))}
