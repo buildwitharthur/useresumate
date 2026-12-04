@@ -30,6 +30,9 @@ export const env = createEnv({
         error: "AUTH_TRUST_HOST deve ser um valor booleano, como true ou false",
       })
       .default(true),
+    STRIPE_SECRET_KEY: z
+      .string({ error: "STRIPE_SECRET_KEY é obrigatória" })
+      .startsWith("sk_", "STRIPE_SECRET_KEY deve começar com sk_"),
   },
   client: {
     NEXT_PUBLIC_SITE_URL: z
@@ -45,6 +48,7 @@ export const env = createEnv({
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     AUTH_EMAIL_FROM: process.env.AUTH_EMAIL_FROM,
     AUTH_TRUST_HOST: process.env.AUTH_TRUST_HOST,
+    STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
   emptyStringAsUndefined: true,

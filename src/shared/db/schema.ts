@@ -17,6 +17,10 @@ export const users = pgTable("users", {
   email: text("email").unique(),
   emailVerified: timestamp("email_verified", { mode: "date" }),
   image: text("image"),
+  /** Cliente no Stripe, criado na primeira compra. */
+  stripeCustomerId: text("stripe_customer_id").unique(),
+  /** Saldo de créditos: cada um gera um PDF. */
+  credits: integer("credits").notNull().default(0),
 });
 
 export const accounts = pgTable(
