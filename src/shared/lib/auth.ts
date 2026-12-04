@@ -21,6 +21,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: {
     signIn: "/auth/sign-in",
     verifyRequest: "/auth/verify",
+    error: "/auth/error",
   },
 
   providers: [
