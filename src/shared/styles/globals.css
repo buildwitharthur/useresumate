@@ -117,6 +117,165 @@
   --sidebar-ring: oklch(0.76 0.095 195);
 }
 
+@theme {
+  --animate-caret-blink: caret-blink 1.1s steps(2, jump-none) infinite;
+
+  @keyframes caret-blink {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * Superfícies táteis (skeuomorfismo suave). Luz vem de cima, sombra cai para
+ * baixo, sempre tingida com a cor de texto em vez de preto puro. Usar com
+ * parcimônia: CTA principal, papel, trilho de controles e tickets.
+ */
+
+/* Esmalte em relevo para o botão principal. */
+@utility sk-enamel {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--primary), white 14%),
+      var(--primary) 55%,
+      color-mix(in oklch, var(--primary), black 10%)
+    )
+    padding-box,
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--primary), white 40%),
+      color-mix(in oklch, var(--primary), black 28%)
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    0 1px 2px color-mix(in oklch, var(--primary) 35%, transparent),
+    0 8px 18px -6px color-mix(in oklch, var(--primary) 55%, transparent);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.18);
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    filter 180ms ease;
+
+  &:hover {
+    filter: brightness(1.06);
+  }
+
+  &:active {
+    transform: translateY(1px);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--primary), black 12%),
+        var(--primary)
+      )
+      padding-box,
+      linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--primary), black 30%),
+        color-mix(in oklch, var(--primary), white 20%)
+      )
+      border-box;
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.25),
+      0 1px 1px color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+}
+
+/* Folha de papel apoiada na mesa. */
+@utility sk-paper {
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--foreground) 6%, transparent),
+    0 1px 2px color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 22px 48px -18px color-mix(in oklch, var(--foreground) 30%, transparent);
+}
+
+/* Cartão levemente em relevo (campo flutuante, aba selecionada). */
+@utility sk-raised {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+      180deg,
+      var(--card),
+      color-mix(in oklch, var(--card), var(--foreground) 3%)
+    )
+    padding-box,
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--card), white 60%),
+      color-mix(in oklch, var(--border), var(--foreground) 12%)
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 1px 2px color-mix(in oklch, var(--foreground) 10%, transparent),
+    0 10px 24px -10px color-mix(in oklch, var(--foreground) 28%, transparent);
+}
+
+/* Trilho cavado (campo de texto, controle segmentado). */
+@utility sk-well {
+  background: color-mix(in oklch, var(--muted), var(--foreground) 4%);
+  box-shadow:
+    inset 0 1px 3px color-mix(in oklch, var(--foreground) 16%, transparent),
+    inset 0 -1px 0 rgb(255 255 255 / 0.55);
+}
+
+/* Grão de papel, para sentir e não para notar. */
+@utility sk-grain {
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      color-mix(in oklch, var(--foreground) 5%, transparent) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 70% 65%,
+      rgb(255 255 255 / 0.5) 0 1px,
+      transparent 1.5px
+    );
+  background-size:
+    17px 17px,
+    23px 23px;
+}
+
+/* Sombra que acompanha o contorno (usada com recortes via mask). */
+@utility sk-lift {
+  filter: drop-shadow(
+      0 1px 1px color-mix(in oklch, var(--foreground) 10%, transparent)
+    )
+    drop-shadow(
+      0 14px 22px color-mix(in oklch, var(--foreground) 13%, transparent)
+    );
+}
+
+/*
+ * Recortes laterais do ticket na altura do picote (--notch-y). A sombra fica
+ * num wrapper com `drop-shadow`, que acompanha o recorte.
+ */
+@utility ticket-notch {
+  --notch-r: 0.6rem;
+  mask:
+    radial-gradient(
+      circle at left var(--notch-y),
+      transparent var(--notch-r),
+      #000 calc(var(--notch-r) + 0.5px)
+    )
+    left / 51% 100% no-repeat,
+    radial-gradient(
+      circle at right var(--notch-y),
+      transparent var(--notch-r),
+      #000 calc(var(--notch-r) + 0.5px)
+    )
+    right / 51% 100% no-repeat;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
