@@ -7,7 +7,15 @@ import {
   AvatarImage,
 } from "@/shared/components/ui/avatar";
 import { cn } from "@/shared/lib/cn";
-import { getInitials } from "@/shared/utils/get-initials";
+
+/** Até duas iniciais em maiúscula. Ex.: "Mariana Costa" → "MC". */
+const getInitials = (value: string) =>
+  value
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
 
 type UserAvatarProps = {
   user: User | null;

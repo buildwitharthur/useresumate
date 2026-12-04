@@ -1,6 +1,9 @@
-import { joinFilled } from "@/features/resume/utils/join-filled";
-import { toUrl } from "@/features/resume/utils/to-url";
 import { formatPhone } from "@/shared/utils/format-phone";
+import { joinFilled } from "@/shared/utils/join-filled";
+
+/** Garante o protocolo do link. Ex.: "maria.dev" → "https://maria.dev". */
+const toUrl = (value: string) =>
+  /^https?:\/\//.test(value) ? value : `https://${value}`;
 
 type SheetHeaderProps = {
   info: ResumeData["info"];

@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 
 import { ENTRY_PRICE } from "@/shared/constants/credit-plans";
 import { formatPrice } from "@/shared/utils/format-price";
+
 import { CtaLink } from "../cta-link";
 import { HeroDemo } from "./hero-demo";
 

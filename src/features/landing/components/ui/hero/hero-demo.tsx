@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { DEMO_RESUME } from "@/features/landing/constants/demo-resume";
 import { cn } from "@/shared/lib/cn";
+
 import { DemoSheet } from "./demo-sheet";
 
 /** 210mm em pixels CSS (96dpi). */

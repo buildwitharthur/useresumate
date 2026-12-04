@@ -1,4 +1,5 @@
 import { FAQ } from "@/features/landing/constants/faq";
+
 import { AtsReader } from "../ui/ats-reader";
 import { Faq } from "../ui/faq";
 import { FinalCta } from "../ui/final-cta";

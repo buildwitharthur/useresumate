@@ -1,4 +1,5 @@
 import type { User } from "next-auth";
+
 import { BuyCreditsDialog } from "./buy-credits-dialog";
 import { Logo } from "./logo";
 import { Nav } from "./nav";

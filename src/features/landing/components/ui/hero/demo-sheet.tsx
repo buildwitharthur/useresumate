@@ -3,8 +3,8 @@ import { SheetEducation } from "@/features/resume/components/ui/resume-sheet/she
 import { SheetExperiences } from "@/features/resume/components/ui/resume-sheet/sheet-experiences";
 import { SheetSkills } from "@/features/resume/components/ui/resume-sheet/sheet-skills";
 import { SheetSummary } from "@/features/resume/components/ui/resume-sheet/sheet-summary";
-import { joinFilled } from "@/features/resume/utils/join-filled";
 import { formatPhone } from "@/shared/utils/format-phone";
+import { joinFilled } from "@/shared/utils/join-filled";
 
 type DemoSheetProps = {
   data: ResumeData;

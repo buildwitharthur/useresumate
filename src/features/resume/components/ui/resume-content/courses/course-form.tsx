@@ -7,7 +7,9 @@ import { courseSchema } from "@/features/resume/schemas/course-schema";
 import { InputField } from "@/shared/components/fields/input-field";
 import { Button } from "@/shared/components/ui/button";
 import { DialogClose, DialogFooter } from "@/shared/components/ui/dialog";
-import { formatYear } from "@/shared/utils/format-year";
+
+/** Mantém só números e limita a 4 dígitos. Ex.: "2024a" → "2024". */
+const formatYear = (value: string) => value.replace(/\D/g, "").slice(0, 4);
 
 type CourseFormProps = {
   defaultValues: ResumeCourse;

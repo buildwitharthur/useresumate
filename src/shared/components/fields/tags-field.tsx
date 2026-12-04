@@ -12,7 +12,10 @@ import { Badge } from "@/shared/components/ui/badge";
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
 import { cn } from "@/shared/lib/cn";
-import { hasTag } from "@/shared/utils/has-tag";
+
+/** Compara sem diferenciar maiúsculas, para não repetir "React" e "react". */
+const hasTag = (tags: string[], value: string): boolean =>
+  tags.some((tag) => tag.toLowerCase() === value.toLowerCase());
 
 type TagsFieldProps<T extends FieldValues> = {
   /** Campo do formulário com um `string[]`. */

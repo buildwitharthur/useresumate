@@ -1,4 +1,5 @@
-import { joinFilled } from "@/features/resume/utils/join-filled";
+import { joinFilled } from "@/shared/utils/join-filled";
+
 import { SheetSection } from "./sheet-section";
 
 type SheetCoursesProps = {

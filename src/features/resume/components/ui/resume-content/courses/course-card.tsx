@@ -1,9 +1,8 @@
 "use client";
 
 import { Pencil, Trash2 } from "lucide-react";
-
-import { joinFilled } from "@/features/resume/utils/join-filled";
 import { Button } from "@/shared/components/ui/button";
+import { joinFilled } from "@/shared/utils/join-filled";
 
 import { CourseDialog } from "./course-dialog";
 

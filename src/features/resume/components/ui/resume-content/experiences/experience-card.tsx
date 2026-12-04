@@ -1,10 +1,9 @@
 "use client";
 
 import { Pencil, Trash2 } from "lucide-react";
-
-import { formatPeriod } from "@/features/resume/utils/format-period";
-import { joinFilled } from "@/features/resume/utils/join-filled";
 import { Button } from "@/shared/components/ui/button";
+import { formatPeriod } from "@/shared/utils/format-period";
+import { joinFilled } from "@/shared/utils/join-filled";
 
 import { ExperienceDialog } from "./experience-dialog";
 

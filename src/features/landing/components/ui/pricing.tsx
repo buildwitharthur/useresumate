@@ -4,6 +4,7 @@ import { PLANS } from "@/shared/constants/credit-plans";
 import { cn } from "@/shared/lib/cn";
 import { formatPrice } from "@/shared/utils/format-price";
 import { getPricePerCredit } from "@/shared/utils/get-price-per-credit";
+
 import { CtaLink } from "./cta-link";
 
 const terms = [

@@ -1,7 +1,34 @@
-import { formatPeriod } from "@/features/resume/utils/format-period";
-import { sortExperiences } from "@/features/resume/utils/sort-experiences";
-import { toLines } from "@/features/resume/utils/to-lines";
+import { formatPeriod } from "@/shared/utils/format-period";
+
 import { SheetSection } from "./sheet-section";
+
+/** Converte "MM/AAAA" em um número comparável. Datas incompletas valem 0. */
+const toMonthIndex = (value: string): number => {
+  const match = /^(\d{2})\/(\d{4})$/.exec(value);
+
+  return match ? Number(match[2]) * 12 + Number(match[1]) : 0;
+};
+
+/**
+ * Ordena da experiência mais recente para a mais antiga:
+ * primeiro as atuais, depois pela data de término e, no empate, pela de início.
+ */
+const sortExperiences = (experiences: ResumeExperience[]): ResumeExperience[] =>
+  [...experiences].sort((a, b) => {
+    const endA = a.current ? Number.POSITIVE_INFINITY : toMonthIndex(a.endDate);
+    const endB = b.current ? Number.POSITIVE_INFINITY : toMonthIndex(b.endDate);
+
+    if (endA !== endB) return endB - endA;
+
+    return toMonthIndex(b.startDate) - toMonthIndex(a.startDate);
+  });
+
+/** Quebra um texto em linhas, sem espaços nas pontas e sem linhas vazias. */
+const toLines = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 
 type SheetExperiencesProps = {
   experiences: ResumeExperience[];

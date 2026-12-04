@@ -1,10 +1,19 @@
 import { FileText } from "lucide-react";
 
 import { getResumes } from "@/features/resumes/data-access/get-resumes";
-import { formatUpdatedAt } from "@/features/resumes/utils/format-updated-at";
+
 import { AddResume } from "./add-resume";
 import { ResumeCard } from "./resume-card";
 import { ResumeStatusBadge } from "./resume-status-badge";
+
+const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+/** Data curta da última edição, ex.: "4 de dez. de 2026". */
+const formatUpdatedAt = (date: Date): string => dateFormatter.format(date);
 
 export const ResumeList = async () => {
   const resumes = await getResumes();

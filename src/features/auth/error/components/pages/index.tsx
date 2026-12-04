@@ -1,13 +1,19 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-
 import { AUTH_ERRORS } from "@/features/auth/error/constants/auth-errors";
-import { getAuthError } from "@/features/auth/error/utils/get-auth-error";
 import { AuthHeader } from "@/shared/components/layouts/auth/auth-header";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { SIGN_IN_PATH } from "@/shared/constants/routes";
 import { cn } from "@/shared/lib/cn";
+
+/** Mensagem para o `?error=` do Auth.js; código desconhecido cai em `Default`. */
+const getAuthError = (code: string | string[] | undefined) => {
+  const key = Array.isArray(code) ? code[0] : code;
+  return key && key in AUTH_ERRORS
+    ? AUTH_ERRORS[key as keyof typeof AUTH_ERRORS]
+    : AUTH_ERRORS.Default;
+};
 
 type SearchParams = Promise<{ error?: string | string[] }>;
 

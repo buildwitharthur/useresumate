@@ -1,6 +1,9 @@
-import { formatNumber } from "@/shared/utils/format-number";
-
 import { BuyCreditsDialog } from "./buy-credits-dialog";
+
+const numberFormatter = new Intl.NumberFormat("pt-BR");
+
+/** Número com separador de milhar brasileiro, ex.: 1200 → "1.200". */
+const formatNumber = (value: number): string => numberFormatter.format(value);
 
 type CreditsCardProps = {
   credits: number;
