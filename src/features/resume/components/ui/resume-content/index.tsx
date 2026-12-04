@@ -1,7 +1,8 @@
 "use client";
 
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 
+import { useResumeForm } from "@/features/resume/hooks/use-resume-form";
 import { Logo } from "@/shared/components/layouts/dashboard/logo";
 import {
   ResizableHandle,
@@ -22,7 +23,7 @@ type ResumeContentProps = {
 };
 
 export const ResumeContent = ({ resume }: ResumeContentProps) => {
-  const methods = useForm<ResumeData>({ defaultValues: resume });
+  const { methods } = useResumeForm(resume);
 
   return (
     <FormProvider {...methods}>
