@@ -1,7 +1,8 @@
 import { and, eq } from "drizzle-orm";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { getResumeSchema } from "@/features/resume/schemas/get-resume-schema";
+import { RESUME_CACHE_TAG } from "@/shared/constants/cache-tags";
 import { db } from "@/shared/db";
 import { resumes } from "@/shared/db/schema";
 import { getOrThrowSession } from "@/shared/guards/get-or-throw-session";
@@ -24,6 +25,7 @@ export const getResume = async (
 ): Promise<ResumeDetails | null> => {
   "use cache: private";
   cacheLife("minutes");
+  cacheTag(RESUME_CACHE_TAG(resumeId));
 
   const user = await getOrThrowSession();
 

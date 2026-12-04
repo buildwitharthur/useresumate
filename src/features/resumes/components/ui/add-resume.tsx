@@ -1,8 +1,11 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useFormStatus } from "react-dom";
+import { FormProvider } from "react-hook-form";
 
+import { useCreateResumeForm } from "@/features/resumes/hooks/use-create-resume-form";
+import type { CreateResumeValues } from "@/features/resumes/schemas/create-resume-schema";
+import { InputField } from "@/shared/components/fields/input-field";
 import { Button } from "@/shared/components/ui/button";
 import {
   Dialog,
@@ -14,25 +17,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/components/ui/dialog";
-import { Input } from "@/shared/components/ui/input";
-import { Label } from "@/shared/components/ui/label";
 
-import { createResume } from "../../actions/create-resume";
 import { ResumeCard } from "./resume-card";
 
-const SubmitButton = () => {
-  const { pending } = useFormStatus();
-
-  return (
-    <Button type="submit" disabled={pending}>
-      {pending ? "Criando…" : "Criar currículo"}
-    </Button>
-  );
-};
-
 export const AddResume = () => {
+  const { methods, open, setOpen, isSubmitting, onSubmit } =
+    useCreateResumeForm();
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <ResumeCard
@@ -44,32 +37,33 @@ export const AddResume = () => {
       />
 
       <DialogContent>
-        <form action={createResume} className="grid gap-4">
-          <DialogHeader>
-            <DialogTitle>Novo currículo</DialogTitle>
-            <DialogDescription>
-              Dê um nome para identificar este currículo na sua lista.
-            </DialogDescription>
-          </DialogHeader>
+        <FormProvider {...methods}>
+          <form noValidate onSubmit={onSubmit} className="grid gap-4">
+            <DialogHeader>
+              <DialogTitle>Novo currículo</DialogTitle>
+              <DialogDescription>
+                Dê um nome para identificar este currículo na sua lista.
+              </DialogDescription>
+            </DialogHeader>
 
-          <div className="grid gap-2">
-            <Label htmlFor="resume-title">Nome</Label>
-            <Input
-              id="resume-title"
+            <InputField<CreateResumeValues>
               name="title"
+              label="Nome"
               placeholder="Ex.: Desenvolvedor Front-end"
               maxLength={80}
-              required
+              autoComplete="off"
             />
-          </div>
 
-          <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>
-              Cancelar
-            </DialogClose>
-            <SubmitButton />
-          </DialogFooter>
-        </form>
+            <DialogFooter>
+              <DialogClose render={<Button variant="outline" />}>
+                Cancelar
+              </DialogClose>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Criando…" : "Criar currículo"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </FormProvider>
       </DialogContent>
     </Dialog>
   );

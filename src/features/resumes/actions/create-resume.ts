@@ -1,21 +1,39 @@
 "use server";
 
-import { redirect } from "next/navigation";
-import { z } from "zod";
+import { updateTag } from "next/cache";
 
-const createResumeSchema = z.object({
-  title: z.string().trim().min(1).max(80),
-});
+import {
+  type CreateResumeValues,
+  createResumeSchema,
+} from "@/features/resumes/schemas/create-resume-schema";
+import { RESUMES_CACHE_TAG } from "@/shared/constants/cache-tags";
+import { db } from "@/shared/db";
+import { resumes } from "@/shared/db/schema";
+import { getOrThrowSession } from "@/shared/guards/get-or-throw-session";
 
-export const createResume = async (formData: FormData) => {
-  const parsed = createResumeSchema.safeParse({
-    title: formData.get("title"),
-  });
+type CreateResumeResult = { id: string } | { error: string };
 
-  if (!parsed.success) return;
+/**
+ * Cria um currículo vazio para o usuário logado e devolve o id gerado. Não
+ * redireciona: quem chama decide para onde navegar. Invalida a lista de
+ * currículos para o novo item aparecer na volta ao dashboard.
+ */
+export const createResume = async (
+  values: CreateResumeValues,
+): Promise<CreateResumeResult> => {
+  const user = await getOrThrowSession();
 
-  // TODO: salvar `parsed.data.title` no banco para o usuário da sessão e usar o id gerado.
-  const id = crypto.randomUUID();
+  const parsed = createResumeSchema.safeParse(values);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Nome inválido" };
+  }
 
-  redirect(`/dashboard/resumes/${id}`);
+  const [resume] = await db
+    .insert(resumes)
+    .values({ userId: user.id, title: parsed.data.title })
+    .returning({ id: resumes.id });
+
+  updateTag(RESUMES_CACHE_TAG);
+
+  return { id: resume.id };
 };

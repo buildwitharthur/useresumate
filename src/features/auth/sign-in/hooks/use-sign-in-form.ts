@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { signInWithMagicLink } from "@/features/auth/sign-in/actions/sign-in-with-magic-link";
 import {
   type SignInValues,
@@ -18,7 +19,7 @@ export const useSignInForm = () => {
   const handleMagicLink = async (values: SignInValues) => {
     const result = await signInWithMagicLink(values);
     if (result?.error) {
-      methods.setError("email", { message: result.error });
+      toast.error(result.error);
     }
   };
 
