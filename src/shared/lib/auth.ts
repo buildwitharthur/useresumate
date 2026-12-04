@@ -18,6 +18,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     verificationTokensTable: verificationTokens,
   }),
 
+  pages: {
+    signIn: "/auth/sign-in",
+    verifyRequest: "/auth/verify",
+  },
+
   providers: [
     Resend({
       apiKey: env.RESEND_API_KEY,
