@@ -1,4 +1,4 @@
-import type { ResumeStatus } from "../../queries/get-resumes";
+import type { ResumeStatus } from "@/features/resumes/data-access/get-resumes";
 
 const labels: Record<ResumeStatus, string> = {
   draft: "Rascunho",

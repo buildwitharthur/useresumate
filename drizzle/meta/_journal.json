@@ -8,6 +8,13 @@
       "when": 1796315757080,
       "tag": "0000_cool_cable",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796390262651,
+      "tag": "0001_complex_jack_power",
+      "breakpoints": true
     }
   ]
 }

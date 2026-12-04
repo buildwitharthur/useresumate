@@ -1,6 +1,6 @@
 import { FileText } from "lucide-react";
 
-import { getResumes } from "../../queries/get-resumes";
+import { getResumes } from "@/features/resumes/data-access/get-resumes";
 import { AddResume } from "./add-resume";
 import { ResumeCard } from "./resume-card";
 import { ResumeStatusBadge } from "./resume-status-badge";

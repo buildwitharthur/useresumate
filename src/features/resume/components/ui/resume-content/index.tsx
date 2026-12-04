@@ -17,28 +17,12 @@ import { ResumeSkills } from "./resume-skills";
 import { ResumeSummary } from "./resume-summary";
 
 type ResumeContentProps = {
-  resume: null;
+  /** Dados salvos no banco: preenchem o formulário e a folha. */
+  resume: ResumeData;
 };
 
 export const ResumeContent = ({ resume }: ResumeContentProps) => {
-  const defaultValues: ResumeData = {
-    info: {
-      fullName: "",
-      email: "",
-      phone: "",
-      headline: "",
-      address: "",
-      linkedin: "",
-      portfolio: "",
-    },
-    summary: "",
-    experiences: [],
-    education: [],
-    courses: [],
-    skills: [],
-  };
-
-  const methods = useForm<ResumeData>({ defaultValues });
+  const methods = useForm<ResumeData>({ defaultValues: resume });
 
   return (
     <FormProvider {...methods}>
